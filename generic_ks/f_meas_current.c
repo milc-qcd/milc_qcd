@@ -3724,10 +3724,8 @@ f_meas_sea_current( int n_masses, int nrand, int thinning,
       write_jlow_sea("LOW0b", n_masses, 1, masses, charges, jElow_sea);
       write_jlow_sea("LOW0ad", n_masses, 1, masses, charges, jOlow_sea);
     } else {
-      for(int jU1_A = 0; jU1_A < nU1_A_array; jU1_A++){
-	write_jlow_sea("LOWb", n_masses, nU1_A_array, masses, charges, jElow_sea);
-	write_jlow_sea("LOWad", n_masses, nU1_A_array, masses, charges, jOlow_sea);
-      }
+      write_jlow_sea("LOWb", n_masses, nU1_A_array, masses, charges, jElow_sea);
+      write_jlow_sea("LOWad", n_masses, nU1_A_array, masses, charges, jOlow_sea);
     }
 #endif
     clear_jlow_sea(n_masses, nU1_A_array, jElow_sea);
