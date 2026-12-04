@@ -44,6 +44,9 @@
 #undef MAX_BUF_LENGTH
 #define MAX_BUF_LENGTH 4096
 
+#undef MPIIO_MAX_COUNT
+#define MPIIO_MAX_COUNT (1 << 27)
+
 /* Checksums
     
    The dataset from which each checksum is computed is the full gauge
@@ -1097,7 +1100,7 @@ static void w_mpiio(gauge_file *gf)
   MPI_File_set_view(fh, head_size, MPI_BYTE, filetype, "native", MPI_INFO_NULL);
   size_t buf_offset = 0, total_count = gauge_node_size / sizeof(fcomplex);
   while (buf_offset < total_count) {
-    int count_ = (total_count - buf_offset > (1 << 30)) ? (1 << 30) : (total_count - buf_offset);
+    int count_ = (total_count - buf_offset > MPIIO_MAX_COUNT) ? MPIIO_MAX_COUNT : (total_count - buf_offset);
     MPI_File_write_all(fh, &((fcomplex *)buf)[buf_offset], count_, MPI_COMPLEX8, MPI_STATUS_IGNORE);
     buf_offset += count_;
   }
@@ -1594,7 +1597,7 @@ static void r_mpiio(gauge_file *gf)
   MPI_File_set_view(fh, head_size, MPI_BYTE, filetype, "native", MPI_INFO_NULL);
   size_t buf_offset = 0, total_count = gauge_node_size / sizeof(fcomplex);
   while (buf_offset < total_count) {
-    int count_ = (total_count - buf_offset > (1 << 30)) ? (1 << 30) : (total_count - buf_offset);
+    int count_ = (total_count - buf_offset > MPIIO_MAX_COUNT) ? MPIIO_MAX_COUNT : (total_count - buf_offset);
     MPI_File_read_all(fh, &((fcomplex *)buf)[buf_offset], count_, MPI_COMPLEX8, MPI_STATUS_IGNORE);
     buf_offset += count_;
   }
