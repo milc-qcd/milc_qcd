@@ -31,7 +31,10 @@ complex ploop() {
   }
 
   sum = cmplx(0.0,0.0);
-  FORALLSITES(i,st){tempmat2[i] = lattice[i].link[TUP];}
+  FORALLSITES(i,st){
+    tempmat2[i] = lattice[i].link[TUP];
+    if (st->t == 0) staple[i] = lattice[i].link[TUP];
+  }
   for(t=1;t<nt;t++){
     tag=start_gather_field( tempmat2, sizeof(su3_matrix),
 			    TUP, EVENANDODD, gen_pt[0] );
