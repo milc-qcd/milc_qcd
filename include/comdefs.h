@@ -47,18 +47,36 @@ typedef struct msg_tag msg_tag;
 /* Declarations for all exported routines in the com_*.c files */
 
 void initialize_machine(int *argc, char ***argv);
+
+#if (HAVE_MPI || HAVE_QMP)
 void reset_machine_rank(int peRank);
+#else
+static inline void reset_machine_rank(int peRank) { };
+#endif
+
 void normal_exit(int status);
 void terminate(int status);
 char *machine_type(void);
+
+#if (HAVE_MPI || HAVE_QMP)
 void *mycomm(void);
 int mynode(void);
 int numnodes(void);
 int myjobid(void);
 int numjobs(void);
+#else
+static inline void *mycomm(void) { return NULL; };
+static inline int mynode(void) { return 0; }
+static inline int numnodes(void) { return 1; }
+static inline int myjobid(void) { return 0; }
+static inline int numjobs(void) { return 1; }
+#endif
+
 int const *nodegeom(void);
 int const *jobgeom(void);
 int *ionodegeom(void);
+
+#if (HAVE_MPI || HAVE_QMP)
 void g_sync(void);
 void g_intsum(int *ipt);
 void g_uint32sum(u_int32type *pt);
@@ -81,6 +99,31 @@ void broadcast_double(double *dpt);
 void broadcast_complex(complex *cpt);
 void broadcast_dcomplex(double_complex *cpt);
 void broadcast_bytes(char *buf, size_t size);
+#else
+static inline void g_sync(void) { };
+static inline void g_intsum(int *ipt) { };
+static inline void g_uint32sum(u_int32type *pt) { };
+static inline void g_floatsum(Real *fpt) { };
+static inline void g_vecfloatsum(Real *fpt, int nReals) { };
+static inline void g_doublesum(double *dpt) { };
+static inline void g_vecdoublesum(double *dpt, int ndoubles) { };
+static inline void g_longdoublesum(long double *dpt) { };
+static inline void g_veclongdoublesum(long double *dpt, int count) { };
+static inline void g_complexsum(complex *cpt) { };
+static inline void g_veccomplexsum(complex *cpt, int ncomplex) { };
+static inline void g_dcomplexsum(double_complex *cpt) { };
+static inline void g_vecdcomplexsum(double_complex *cpt, int ncomplex) { };
+static inline void g_wvectorsumfloat(wilson_vector *wvpt) { };
+static inline void g_xor32(u_int32type *pt ) { };
+static inline void g_floatmax(Real *fpt) { };
+static inline void g_doublemax(double *dpt) { };
+static inline void broadcast_float(Real *fpt) { };
+static inline void broadcast_double(double *dpt) { };
+static inline void broadcast_complex(complex *cpt) { };
+static inline void broadcast_dcomplex(double_complex *cpt) { };
+static inline void broadcast_bytes(char *buf, size_t size) { };
+#endif
+
 void send_integer(int tonode, int *address);
 void send_field(char *buf, size_t size, int tonode);
 void receive_integer(int fromnode, int *address);
@@ -112,10 +155,17 @@ msg_tag * declare_gather_site(
 			   one of EVEN, ODD or EVENANDODD. */
   char ** dest);	/* one of the vectors of pointers */
 
+#if (HAVE_MPI || HAVE_QMP)
 void prepare_gather(msg_tag *);
 void do_gather(msg_tag *);
 void wait_gather(msg_tag *mbuf);
 void cleanup_gather(msg_tag *mbuf);
+#else
+static inline void prepare_gather(msg_tag *mbuf) { };
+static inline void do_gather(msg_tag *mbuf) { };
+static inline void wait_gather(msg_tag *mbuf) { };
+static inline void cleanup_gather(msg_tag *mbuf) { };
+#endif
 
 msg_tag * start_gather_site(
   field_offset field,	/* which field? Some member of structure "site" */
