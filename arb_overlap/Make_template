@@ -154,8 +154,6 @@ endif
 
 # Objects depending on architecture and software package
 
-# Selection of layout
-
 LAYOUT = layout_hyper_prime.o # Choices possible here
 
 # EDRAM allocation for QCDOC

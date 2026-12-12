@@ -41,9 +41,6 @@ MY_HEADERS = \
 
 HEADERS = ${GLOBAL_HEADERS} ${MY_HEADERS}
 
-# Choose one of the lattice layout algorithms:
-LAYOUT = layout_hyper
-
 # All required object files
 # Basic set from current directory
 MY_OBJECTS =         \
@@ -63,7 +60,6 @@ MY_OBJECTS =         \
 
 # Basic set from generic directory
 G_OBJECTS =          \
-  ${LAYOUT}.o        \
   check_unitarity.o  \
   d_plaq4.o          \
   gaugefix2.o        \
@@ -80,8 +76,12 @@ G_OBJECTS =          \
 G_WILSON_OBJECTS =   \
   w_source.o
 
+# Objects depending on architecture and software package
+
+LAYOUT = layout_hyper_prime.o # Choices possible here
+
 # To these we add project-specific extra objects and machine-dependent objects
-OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} ${G_WILSON_OBJECTS}  \
+OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} ${G_WILSON_OBJECTS} ${LAYOUT} \
   ${EXTRA_OBJECTS} ${MACHINE_DEP}
 
 #Libraries for complex numbers and su3 functions

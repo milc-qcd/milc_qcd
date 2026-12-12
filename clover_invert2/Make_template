@@ -69,8 +69,8 @@ OBJECTS = \
   ${FFT_OBJECTS} \
   ${GAUGE_OBJECTS} \
   ${KS_IO_OBJECTS} \
-  ${LAYOUT} \
   ${STANDARD_OBJECTS} \
+  ${LAYOUT} \
   ${ADD_OBJECTS} \
   ${EXTRA_OBJECTS}
 

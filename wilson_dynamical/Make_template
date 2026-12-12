@@ -33,9 +33,6 @@ MY_HEADERS = \
 
 HEADERS = ${GLOBAL_HEADERS} ${MY_HEADERS}
 
-# Choose one of the lattice layout algorithms:
-LAYOUT = layout_hyper
-
 # All required object files
 # Basic set from current directory
 MY_OBJECTS =         \
@@ -49,11 +46,11 @@ MY_OBJECTS =         \
   ranmom.o           \
   f_measure3.o       \
   gauge_info.o
+
 # Basic set from generic directory
 G_OBJECTS =          \
   d_plaq4.o          \
   field_utilities.o  \
-  ${LAYOUT}.o        \
   ${IO_LAT_REAL}     \
   io_helpers.o       \
   check_unitarity.o  \
@@ -62,13 +59,18 @@ G_OBJECTS =          \
   reunitarize2.o     \
   ploop_dist.o       \
   ranstuff.o
+
+# Objects depending on architecture and software package
+
+LAYOUT = layout_hyper_prime.o # Choices possible here
+
 # Basic set from generic_wilson directory
 G_WILSON_OBJECTS =   \
   boundary_flip.o    \
-  dslash_w.o         
+  dslash_w.o
 
 # To these we add project-specific extra objects and machine-dependent objects
-OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} ${G_WILSON_OBJECTS} \
+OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} ${G_WILSON_OBJECTS} ${LAYOUT} \
   ${EXTRA_OBJECTS} ${MACHINE_DEP}
 
 #Libraries for complex numbers and su3 functions

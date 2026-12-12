@@ -25,21 +25,22 @@ MY_HEADERS = \
 
 HEADERS = ${GLOBAL_HEADERS} ${MY_HEADERS}
 
-# Choose one of the lattice layout algorithms:
-LAYOUT = layout_hyper
+# Objects depending on architecture and software package
+
+LAYOUT = layout_hyper_prime.o # Choices possible here
 
 # Allow various files for control.c: {do CONTROL=source  on make line}
 #CONTROL = control
 CONTROL = control_dense
 
 OBJECTS_FULL= ${CONTROL}.o setup.o ploop3.o ranstuff.o  \
-${LAYOUT}.o ${IO_LAT_REAL} plaquette4.o check_unitarity.o make_lattice.o \
+${LAYOUT} ${IO_LAT_REAL} plaquette4.o check_unitarity.o make_lattice.o \
 reunitarize2.o dsdu_qhb.o relax_space.o metropolis_dense.o \
 update_dense.o density.o heatbath_space.o io_helpers.o gauge_info.o \
 rephase.o
 
 OBJECTS_HALF= ${CONTROL}.o setup.o ploop3.o ranstuff.o  \
-${LAYOUT}.o  plaquette4.o check_unitarity.o make_lattice.o \
+${LAYOUT}  plaquette4.o check_unitarity.o make_lattice.o \
 reunitarize2.o dsdu_qhb.o relax_space.o metropolis_halfdense.o \
 update_dense.o density_half.o heatbath_space.o io_helpers.o gauge_info.o \
 rephase.o
