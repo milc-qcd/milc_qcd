@@ -61,13 +61,14 @@ G_ALL = \
  io_scidac.o \
  io_scidac_types.o \
  io_source_cmplx_fm.o \
- layout_hyper_prime.o \
  layout_hyper_morton_prime.o \
- layout_hyper_2or3.o \
- layout_timeslices.o \
- layout_squares.o \
+ layout_hyper_prime.o \
  layout_hyper_sl32.o \
+ layout_hyper_tstretch.o \
  layout_qcdoc.o \
+ layout_squares.o \
+ layout_timeslices_2.o \
+ layout_timeslices.o \
  map_milc_to_qopmilc.o \
  map_milc_to_qopqdp.o \
  map_milc_to_qphix.o \
@@ -244,19 +245,21 @@ io_scidac_types.o: ../generic/io_scidac_types.c
 	${CC} -c ${CFLAGS} $<
 io_source_cmplx_fm.o: ../generic/io_source_cmplx_fm.c
 	${CC} -c ${CFLAGS} $<
-layout_hyper_prime.o: ../generic/layout_hyper_prime.c
-	${CC} -c ${CFLAGS} $<
 layout_hyper_morton_prime.o: ../generic/layout_hyper_morton_prime.c
 	${CC} -c ${CFLAGS} $<
-layout_hyper_2or3.o: ../generic/layout_hyper_2or3.c
+layout_hyper_prime.o: ../generic/layout_hyper_prime.c
 	${CC} -c ${CFLAGS} $<
 layout_hyper_sl32.o: ../generic/layout_hyper_sl32.c
 	${CC} -c ${CFLAGS} $<
-layout_timeslices.o: ../generic/layout_timeslices.c
+layout_hyper_tstretch.o: ../generic/layout_hyper_tstretch.c
+	${CC} -c ${CFLAGS} $<
+layout_qcdoc.o: ../generic/layout_qcdoc.c
 	${CC} -c ${CFLAGS} $<
 layout_squares.o: ../generic/layout_squares.c
 	${CC} -c ${CFLAGS} $<
-layout_qcdoc.o: ../generic/layout_qcdoc.c
+layout_timeslices_2.o: ../generic/layout_timeslices_2.c
+	${CC} -c ${CFLAGS} $<
+layout_timeslices.o: ../generic/layout_timeslices.c
 	${CC} -c ${CFLAGS} $<
 make_lattice.o: ../generic/make_lattice.c
 	${CC} -c ${CFLAGS} $<
