@@ -46,8 +46,8 @@
 #include <qio.h>
 #endif
 
-int squaresize[4];	/* dimensions of hypercubes */
-int nsquares[4];	/* number of hypercubes in each direction */
+static int nsquares[4];        /* number of hypercubes in each direction */
+static int squaresize[4];      /* dimensions of hypercubes */
 static int sites_on_lastnodes;
 
 int prime[] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53};
@@ -145,7 +145,7 @@ register int i;
     return( i );
 }
 
-int node_index(int x,int y,int z,int t) {
+size_t node_index(int x,int y,int z,int t) {
 register int i,xr,yr,zr,tr;
     xr = x%squaresize[XUP]; yr = y%squaresize[YUP];
     zr = z%squaresize[ZUP]; tr = t%squaresize[TUP];
@@ -165,3 +165,12 @@ size_t num_sites(int node) {
     return sites_on_node;
 }
 
+const int *get_logical_dimensions(void)
+{
+    return nsquares;
+}
+
+const int *get_logical_coordinate(void)
+{
+    return NULL;
+}

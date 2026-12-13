@@ -86,7 +86,7 @@ int node_number(int x, int y, int z, int t) {
     return( t );
 }
 
-int node_index(int x, int y, int z, int t) {
+size_t node_index(int x, int y, int z, int t) {
 register int i, tr;
     tr = t % nslices;
     i = x + nx*(y + ny*(z + nz*tr));

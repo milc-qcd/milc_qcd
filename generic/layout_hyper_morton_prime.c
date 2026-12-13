@@ -252,7 +252,7 @@ register int i,xr,yr,zr,tr;
 
 /*------------------------------------------------------------------*/
 /* Map a coordinate to the node index (the rank of the site on this node) */
-int node_index(int x, int y, int z, int t) {
+size_t node_index(int x, int y, int z, int t) {
   return hc2m[node_hc_index(x, y, z, t)];
 }
 
@@ -260,7 +260,7 @@ int node_index(int x, int y, int z, int t) {
 /* Map node number and Morton index to coordinates  */
 /* (The inverse of node_number and node_hc_index) */
 /* Assumes even sites come first */
-void get_coords(int coords[], int node, int m_index){
+void get_coords(int coords[], int node, size_t m_index){
   int k;
 
   get_coords_hc(coords, node, m2hc[m_index]);
@@ -268,13 +268,13 @@ void get_coords(int coords[], int node, int m_index){
   /* Consistency checks for debugging */
   if((k = node_number(coords[0], coords[1], coords[2], coords[3])) 
      != node){
-    printf("get_coords: coords %d %d %d %d for node %d index %d map to wrong node %d\n",
+    printf("get_coords: coords %d %d %d %d for node %d index %zu map to wrong node %d\n",
 	   coords[0], coords[1], coords[2], coords[3], node, m_index, k);
     terminate(1);
   }
   if((k = node_index(coords[0], coords[1], coords[2], coords[3]))
       != m_index){
-    printf("get_coords: coords %d %d %d %d for node %d index %d map to wrong index %d\n",
+    printf("get_coords: coords %d %d %d %d for node %d index %zu map to wrong index %d\n",
 	   coords[0], coords[1], coords[2], coords[3], node, m_index, k);
     terminate(1);
   }
