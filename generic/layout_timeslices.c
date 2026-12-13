@@ -34,45 +34,41 @@
 
 static int nsquares[4];	           /* number of hypercubes in each direction */
 static int machine_coordinates[4]; /* logical machine coordinates */ 
-static int nslices;                 /* number of timeslices per node */
+static int nslices;                /* number of timeslices per node */
 
-void setup_layout(){
+void setup_layout(void)
+{
+    node0_printf("LAYOUT = Timeslices, options = \n");
 
 #ifdef HAVE_QMP
- if(QMP_get_msg_passing_type()==QMP_GRID){
-   printf("This layout should not be used on a grid architecture\n");
-   terminate(1);
- }
+    if (QMP_get_msg_passing_type() == QMP_GRID) {
+        node0_printf("This layout should not be used on a grid architecture\n");
+        terminate(1);
+    }
 #endif
 
-    if(mynode()==0){
-	printf("LAYOUT = Timeslices, options = ");
-	printf("\n");
+    if (nt % numnodes() != 0) {
+        node0_printf("LAYOUT: Can't lay out this lattice: nt is not a multiple of nummodes\n");
+        terminate(1);
     }
-
-    if( nt%numnodes() !=0 ){
-	if(mynode()==0)printf(
-	    "LAYOUT: Can't lay out this lattice: nt not multiple of nummodes\n");
-	    terminate(1);
-	}
 
     nslices = nt / numnodes();
-    sites_on_node = nx*ny*nz*nslices;
+    sites_on_node = nx * ny * nz * nslices;
+
     /* Need even number of sites per hypercube */
-    if( mynode()==0)if( sites_on_node%2 != 0){
-	printf("SORRY, CAN'T LAY OUT THIS LATTICE\n");
-	terminate(0);
+    if (sites_on_node % 2 != 0) {
+	node0_printf("LAYOUT: Can't lay out this lattice: sites_on_node is not a multiple of 2\n");
+	terminate(1);
     }
-    even_sites_on_node = odd_sites_on_node = sites_on_node/2;
-if( mynode()==0)
-  printf("ON EACH NODE %d x %d x %d x %d\n",nx,ny,nz,nslices);
-if( mynode()==0 && sites_on_node%2 != 0)
-	printf("WATCH OUT FOR EVEN/ODD SITES ON NODE BUG!!!\n");
-    even_sites_on_node = odd_sites_on_node = sites_on_node/2;
+
+    node0_printf("ON EACH NODE %d x %d x %d x %d\n", nx, ny, nz, nslices);
+
+    even_sites_on_node = odd_sites_on_node = sites_on_node / 2;
 
     /* Define geometry in case someone asks */
-
-    nsquares[XUP] = nsquares[YUP] = nsquares[ZUP] = 1;
+    nsquares[XUP] = 1;
+    nsquares[YUP] = 1;
+    nsquares[ZUP] = 1;
     nsquares[TUP] = numnodes();
 
     machine_coordinates[XUP] = 0;
@@ -81,31 +77,34 @@ if( mynode()==0 && sites_on_node%2 != 0)
     machine_coordinates[TUP] = mynode();
 }
 
-int node_number(int x, int y, int z, int t) {
-    t /= nslices;
-    return( t );
+int node_number(int x, int y, int z, int t)
+{
+    return t / nslices;
 }
 
-size_t node_index(int x, int y, int z, int t) {
-register int i, tr;
-    tr = t % nslices;
-    i = x + nx*(y + ny*(z + nz*tr));
-    if( (x+y+z+t)%2==0 ){	/* even site */
-	return( i/2 );
+size_t node_index(int x, int y, int z, int t)
+{
+    const int tr = t % nslices;
+    const int i = x + nx * (y + ny * (z + nz * tr));
+
+    if ((x + y + z + t) % 2 == 0) {	/* even site */
+	return i / 2;
+    } else {
+	return (i + sites_on_node) / 2;
     }
-    else {
-	return( (i + sites_on_node)/2 );
-    }
 }
 
-size_t num_sites(int node) {
-    return( sites_on_node );
+size_t num_sites(int node)
+{
+    return sites_on_node;
 }
 
-const int *get_logical_dimensions(){
+const int *get_logical_dimensions(void)
+{
   return nsquares;
 }
 
-const int *get_logical_coordinate(){
+const int *get_logical_coordinate(void)
+{
   return machine_coordinates;
 }
