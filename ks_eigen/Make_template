@@ -46,7 +46,7 @@ G_U1_OBJECTS =       \
   u1link.o           \
   u1plaq.o
 
-# Selection of layout
+# Objects depending on architecture and software package
 
 LAYOUT = layout_hyper_prime.o # Choices possible here
 

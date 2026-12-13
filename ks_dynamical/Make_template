@@ -31,9 +31,6 @@ GLOBAL_HEADERS = ${INCLUDEDIR} ../libraries/include
 
 HEADERS = ${GLOBAL_HEADERS} ${MY_HEADERS}
 
-# Choose one of the lattice layout algorithms:
-LAYOUT = layout_squares
-
 MY_OBJECTS= \
   control.o \
   f_measure.o \
@@ -46,7 +43,6 @@ MY_OBJECTS= \
 
 # Basic set from generic directory
 G_OBJECTS = \
-  ${LAYOUT}.o \
   d_congrad5.o \
   check_unitarity.o \
   d_plaq4.o \
@@ -62,7 +58,12 @@ G_KS_OBJECTS = \
   grsource.o \
   rephase.o
 
-OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} ${G_KS_OBJECTS} \
+
+# Objects depending on architecture and software package
+
+LAYOUT = layout_squares.o # Choices possible here
+
+OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} ${G_KS_OBJECTS} ${LAYOUT} \
   ${EXTRA_OBJECTS} ${MACHINE_DEP}
 
 # Libraries for complex numbers and su3 functions
