@@ -11,6 +11,7 @@ add_interface_library(my_objects
     ../generic_ks/reunitarize_ks.c
     ../generic_ks/ploop3_ks.c
     setup.c
+    update_fg.c
     update_h_rhmc.c
     update_rhmc.c
     update_u.c

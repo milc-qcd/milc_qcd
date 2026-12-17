@@ -45,6 +45,8 @@ typedef struct {
   Real rsqmin_md[MAX_N_PSEUDO], rsqmin_fa[MAX_N_PSEUDO], rsqmin_gr[MAX_N_PSEUDO];
   Real rsqprop;  /* for deciding on convergence */
   Real epsilon;	/* time step */
+  int fg_inner_steps;   /* force gradient: gauge steps per half fermion step */
+  Real fg_resid_factor; /* force gradient: auxiliary-force CG residual factor */
   int startflag;  /* what to do for beginning lattice */
   int saveflag;   /* what to do with lattice at end */
   int n_pseudo; /* Number of pseudofermion fields */

@@ -136,6 +136,10 @@
         Update H by epsilon*1/6*gauge_force
         finish
         update U to epsilon*(2)
+   FORCE_GRADIENT -
+        Fourth-order force-gradient integrator, optionally nested with
+        the gauge force on a finer level.  See update_fg.c.
+        "epsilon" is the outer (fermion) step size.
    2EPS_3TO1
         Trial version using different step sizes for the two factors in the determinant.
         eg 3*eps for light/strange ratio, eps for strange^(3/4)
@@ -247,6 +251,20 @@ int update() {
           node0_printf("BONEHEAD! need 6N number of steps\n"); terminate(0);
       }
       n_multi_x = max_rat_order;
+    break;
+    case INT_FORCE_GRADIENT:
+      node0_printf("Force-gradient integration, steps= %d eps= %e "
+		   "fg_inner_steps= %d fg_resid_factor= %e\n",
+		   steps, epsilon, fg_inner_steps, fg_resid_factor);
+      if(fg_inner_steps == 0){
+	node0_printf("  single level: gauge and fermion forces together\n");
+      } else {
+	node0_printf("  two level: %d gauge FG steps per fermion FG step\n",
+		     2*fg_inner_steps);
+      }
+      n_multi_x = max_rat_order;
+      for(j=0,i=0; i<n_pseudo; i++){j+=rparam[i].MD.order;}
+      if(j>n_multi_x)n_multi_x=j; // Fermion force needs all multi_x at once in this algorithm
     break;
     default:
       n_multi_x = 0;  /* Humor the compiler error checker */
@@ -712,6 +730,10 @@ int update() {
 
         }	/* end loop over microcanonical steps */
     break;
+    case INT_FORCE_GRADIENT:
+      /* see update_fg.c */
+      iters += update_fg( steps, epsilon, fg_inner_steps, multi_x );
+    break;
     default:
       node0_printf("No integration algorithm, or unknown one\n");
       terminate(1);
@@ -784,6 +806,9 @@ const char *ks_int_alg_opt_chr( void )
     break;
   case INT_FOURSTEP:
     return "INT_FOURSTEP";
+    break;
+  case INT_FORCE_GRADIENT:
+    return "INT_FORCE_GRADIENT";
     break;
   case INT_PLAY:
     return "INT_PLAY";
