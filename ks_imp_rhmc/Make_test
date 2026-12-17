@@ -26,6 +26,8 @@ PROJS = \
   su3_rhmc_hisq.f211 \
   su3_rhmc_hisq.f2111 \
   su3_rhmc_hisq_su3.f2111 \
+  su3_rhmc_hisq_fg \
+  su3_rhmc_hisq_fg.nf0 \
   su3_rhmd_hisq \
   su3_spectrum_hisq
   
@@ -37,5 +39,25 @@ PATTERNS = WARMUPS RUNNING
 include ../Make_test_template
 
 check: test
+
+# Integrator order tests for the force-gradient integrator
+# (INT_FORCE_GRADIENT):  make -f Make_test check_fg_order
+# Requires su3_rhmc_hisq_fg built in double precision; set LAUNCH in the
+# environment for MPI runs.  Each line runs fixed-length trajectories at
+# several step sizes h and checks that |delta S| scales as h^4
+# (see test/fg/fg_scaling.sh):
+#   1. pure gauge (n_pseudo 0), single level
+#   2. HISQ, 2 pseudofermions, gauge + fermion forces on one level
+#   3. HISQ, fermion outer level with 2 gauge FG steps per half step,
+#      auxiliary fermion force with a 100x looser CG residual
+# test/fg/rationals.fgtest uses high-order MD/FA rational functions, so
+# the MD Hamiltonian equals the accept/reject one to ~1e-12; with the
+# usual rationals delta S tends to a constant as h -> 0.
+FG_SCALING = fg/fg_scaling.sh ../su3_rhmc_hisq_fg
+
+check_fg_order:
+	cd test && ${FG_SCALING} fg/gauge.in.tmpl      1.0 0 3.8 4.2 16 32 64 128
+	cd test && ${FG_SCALING} fg/hisq_order.in.tmpl 0.5 0 3.7 4.3 8 16 32
+	cd test && RESF=100 ${FG_SCALING} fg/hisq_order.in.tmpl 0.5 2 3.7 4.3 8 16 32
 
 clean: test_clean

@@ -1,0 +1,25 @@
+    prompt 0
+    nx 6
+    ny 6
+    nz 6
+    nt 6
+    iseed 86658
+    n_pseudo 0
+    load_rhmc_params rationals.sample.nf0
+    beta 7.4
+    n_dyn_masses 0
+    dyn_mass
+    dyn_flavors
+    u0  0.890
+ 
+    warms 0
+    trajecs 2
+    traj_between_meas 1
+    microcanonical_time_step .1
+    steps_per_trajectory 5
+    fg_inner_steps 0
+    fg_resid_factor 1
+    prec_ff 1
+    number_of_pbp_masses 0
+    reload_serial ../../binary_samples/lat.sample.l6666.hisq
+    forget
