@@ -49,6 +49,11 @@ int update_h_fermion( Real eps, su3_vector **multi_x ){
      then call force routine for each part (so far we have to parts:
      zero correction to Naik and non-zero correction to Naik */
 
+  /* Pure gauge (n_pseudo = 0): nothing to do.  The fermion force
+     routines are not safe to call with zero terms (they add a
+     spurious force) */
+  if(n_pseudo == 0) return 0;
+
   allresidues = (Real *)malloc(n_order_naik_total*sizeof(Real));
 
   // Group the fermion force calculation according to sets of like

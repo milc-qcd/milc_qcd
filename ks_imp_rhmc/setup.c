@@ -291,7 +291,8 @@ initial_set(void)
 
   /* Determine the number of different Naik masses
      and fill in n_orders_naik and n_pseudo_naik        */
-  current_naik_epsilon = rparam[0].naik_term_epsilon;
+  /* (n_pseudo may be 0 for a pure-gauge run) */
+  current_naik_epsilon = (n_pseudo > 0) ? rparam[0].naik_term_epsilon : 0.0;
   tmporder = 0;
   n_naiks = 0;
   n_order_naik_total = 0;
