@@ -63,6 +63,31 @@
 #include "../include/openmp_defs.h"
 #include <string.h>
 
+/* QUDA residency.  With the gauge and fermion forces both on the GPU
+   the momentum lives on the device for the whole trajectory (see
+   ranmom.c) and the host copy is stale; with the full gauge pipeline
+   (see update_u.c) the gauge field is also kept resident.  The
+   force-gradient update must then save and restore the device copies;
+   this needs QUDA's FG residency hooks.
+
+   This file is compiled into every ks_imp_rhmc binary, so a QUDA
+   without the hooks is a compile-time error only for the
+   force-gradient targets (which define FORCE_GRADIENT); other builds
+   get a stub that stops at run time if update_fg is ever called. */
+#if defined(HAVE_QUDA) && defined(USE_GF_GPU) && defined(USE_FF_GPU)
+#include "../include/generic_quda.h"
+#if defined(QUDA_MILC_HAVE_FG_RESIDENT)
+#define FG_QUDA_MOM 1
+#if defined(USE_FL_GPU) && defined(USE_CG_GPU)
+#define FG_QUDA_GAUGE 1
+#endif
+#elif defined(FORCE_GRADIENT)
+#error "The force-gradient integrator with GPU gauge and fermion forces needs a QUDA with QUDA_MILC_HAVE_FG_RESIDENT"
+#else
+#define FG_QUDA_UNSUPPORTED 1
+#endif
+#endif
+
 #define FG_LAMBDA (1.0/6.0)
 #define FG_XI     (1.0/72.0)
 
@@ -76,36 +101,47 @@ static int fg_iters;
 static su3_vector **fg_multi_x;
 
 /* Scratch space for the force-gradient update */
+#ifndef FG_QUDA_MOM
 static anti_hermitmat *mom_save = NULL;
+#endif
 static su3_matrix *link_save = NULL;
 
 /* ------------------------------------------------------------------ */
-static void save_mom(void){
+/* Set the momentum aside and continue with a zero momentum field */
+static void save_zero_mom(void){
+#ifdef FG_QUDA_MOM
+  qudaMomResidentSave(1);
+#else
   int i, dir; site *s;
   FORALLSITES_OMP(i,s,private(dir)){
     for(dir=XUP;dir<=TUP;dir++) mom_save[4*i+dir] = s->mom[dir];
+    memset(s->mom, 0, 4*sizeof(anti_hermitmat));
   } END_LOOP_OMP
+#endif
 }
 
 static void restore_mom(void){
+#ifdef FG_QUDA_MOM
+  qudaMomResidentRestore();
+#else
   int i, dir; site *s;
   FORALLSITES_OMP(i,s,private(dir)){
     for(dir=XUP;dir<=TUP;dir++) s->mom[dir] = mom_save[4*i+dir];
   } END_LOOP_OMP
+#endif
 }
 
-static void zero_mom(void){
-  int i; site *s;
-  FORALLSITES_OMP(i,s,){
-    memset(s->mom, 0, 4*sizeof(anti_hermitmat));
-  } END_LOOP_OMP
-}
-
+/* The host links are always kept current (also in the QUDA gauge
+   pipeline, which returns the updated field), since the fat and long
+   links are built from them. */
 static void save_links(void){
   int i, dir; site *s;
   FORALLSITES_OMP(i,s,private(dir)){
     for(dir=XUP;dir<=TUP;dir++) link_save[4*i+dir] = s->link[dir];
   } END_LOOP_OMP
+#ifdef FG_QUDA_GAUGE
+  qudaGaugeResidentSave();
+#endif
 }
 
 static void restore_links(void){
@@ -113,6 +149,9 @@ static void restore_links(void){
   FORALLSITES_OMP(i,s,private(dir)){
     for(dir=XUP;dir<=TUP;dir++) s->link[dir] = link_save[4*i+dir];
   } END_LOOP_OMP
+#ifdef FG_QUDA_GAUGE
+  qudaGaugeResidentRestore();
+#endif
 #ifdef FN
   invalidate_fermion_links(fn_links);
 #endif
@@ -152,16 +191,18 @@ static void fg_kick_fg(int which, Real eps, Real disp){
   if(n_pseudo == 0) which &= ~FG_FERM;
   if(which == 0) return;
 
+  /* Save U first: with QUDA the device copy is still resident here,
+     and the fermion force below drops it */
+  save_links();
+
   /* Auxiliary force F(U) into an empty momentum field */
-  save_mom();
-  zero_mom();
+  save_zero_mom();
   if(which & FG_GAUGE) update_h_gauge(1.0);
   if(which & FG_FERM)
     fg_iters += update_h_fermion_rsq(1.0, fg_multi_x,
 				     fg_resid_factor*fg_resid_factor);
 
   /* Displace the gauge field along it */
-  save_links();
   update_u(disp);
   restore_mom();
 
@@ -203,10 +244,9 @@ int update_fg( int nsteps, Real eps, int n_inner, su3_vector **multi_x ){
   int step;
   int outer, inner;
 
-#if defined(HAVE_QUDA)
-  /* The FG update saves/restores the momentum and gauge field on the
-     host; this is not coherent with QUDA-resident fields yet. */
-  node0_printf("update_fg: force-gradient integrator not yet supported with QUDA\n");
+#ifdef FG_QUDA_UNSUPPORTED
+  node0_printf("update_fg: this QUDA lacks the force-gradient residency hooks "
+	       "(QUDA_MILC_HAVE_FG_RESIDENT); rebuild with a newer QUDA\n");
   terminate(1);
 #endif
 
@@ -217,9 +257,15 @@ int update_fg( int nsteps, Real eps, int n_inner, su3_vector **multi_x ){
 
   /* Scratch fields for the force-gradient update, held for the
      duration of the trajectory only */
+#ifndef FG_QUDA_MOM
   mom_save  = (anti_hermitmat *)malloc(4*sites_on_node*sizeof(anti_hermitmat));
+  if(mom_save == NULL){
+    printf("update_fg(%d): no room for scratch fields\n", this_node);
+    terminate(1);
+  }
+#endif
   link_save = (su3_matrix *)malloc(4*sites_on_node*sizeof(su3_matrix));
-  if(mom_save == NULL || link_save == NULL){
+  if(link_save == NULL){
     printf("update_fg(%d): no room for scratch fields\n", this_node);
     terminate(1);
   }
@@ -245,7 +291,9 @@ int update_fg( int nsteps, Real eps, int n_inner, su3_vector **multi_x ){
   }
   fg_flush();
 
+#ifndef FG_QUDA_MOM
   free(mom_save);  mom_save = NULL;
+#endif
   free(link_save); link_save = NULL;
 
   return fg_iters;
