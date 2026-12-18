@@ -136,7 +136,9 @@ params_rhmc *load_rhmc_params(char filename[], int n_pseudo)
   }
   
   /* Make space for the parameters */
-  p = (params_rhmc *)malloc(n_pseudo*sizeof(params_rhmc));
+  /* Allocate at least one so n_pseudo = 0 (pure gauge) is not
+     mistaken for a malloc failure */
+  p = (params_rhmc *)malloc((n_pseudo > 0 ? n_pseudo : 1)*sizeof(params_rhmc));
   if(p == NULL){
     status = 1;
   }

@@ -1,0 +1,32 @@
+prompt 0
+nx 6
+ny 6
+nz 6
+nt 6
+iseed 86658
+n_pseudo 2
+load_rhmc_params fg/rationals.fgtest
+beta 7.4
+n_dyn_masses 2
+dyn_mass .0018 .018
+dyn_flavors 2 1
+u0  0.890
+
+warms 0
+trajecs 1
+traj_between_meas 1
+microcanonical_time_step @EPS@
+steps_per_trajectory @STEPS@
+fg_inner_steps @INNER@
+fg_resid_factor @RESF@
+cgresid_md_fa_gr 1e-10 1e-10 1e-10
+max_multicg_md_fa_gr  5000  5000  5000
+cgprec_md_fa_gr  2 2 2
+cgresid_md_fa_gr 1e-10 1e-10 1e-10
+max_multicg_md_fa_gr  5000  5000  5000
+cgprec_md_fa_gr  2 2 2
+prec_ff 2
+number_of_pbp_masses 0
+reload_serial ../../binary_samples/lat.sample.l6666.hisq
+forget
+

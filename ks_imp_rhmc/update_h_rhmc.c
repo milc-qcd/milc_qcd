@@ -36,6 +36,15 @@ void update_h_gauge( Real eps ){
 
 // fermion force update grouping pseudofermions with the same path coeffs
 int update_h_fermion( Real eps, su3_vector **multi_x ){
+  return update_h_fermion_rsq( eps, multi_x, 1.0 );
+}
+
+// As update_h_fermion, but with the MD multishift CG stopping
+// criterion rsqmin_md[] multiplied by rsq_scale.  rsq_scale > 1 gives
+// a sloppier solve; this is used for the auxiliary force in the
+// force-gradient integrator, whose error enters the trajectory only
+// at O(eps^3).
+int update_h_fermion_rsq( Real eps, su3_vector **multi_x, Real rsq_scale ){
   int iphi,jphi;
   Real final_rsq;
   int i,j,n;
@@ -48,6 +57,11 @@ int update_h_fermion( Real eps, su3_vector **multi_x ){
   /* Algorithm sketch: assemble multi_x with all |X> fields,
      then call force routine for each part (so far we have to parts:
      zero correction to Naik and non-zero correction to Naik */
+
+  /* Pure gauge (n_pseudo = 0): nothing to do.  The fermion force
+     routines are not safe to call with zero terms (they add a
+     spurious force) */
+  if(n_pseudo == 0) return 0;
 
   allresidues = (Real *)malloc(n_order_naik_total*sizeof(Real));
 
@@ -77,7 +91,7 @@ int update_h_fermion( Real eps, su3_vector **multi_x ){
       /* See long comment at end of file */
 	/* The diagonal term in M doesn't matter */
       iters += ks_ratinv( F_OFFSET(phi[iphi]), multi_x+tmporder, roots, residues,
-                          order, niter_md[iphi], rsqmin_md[iphi], prec_md[iphi], EVEN,
+                          order, niter_md[iphi], rsq_scale*rsqmin_md[iphi], prec_md[iphi], EVEN,
 			  &final_rsq, fn, i, rparam[iphi].naik_term_epsilon );
 
       for(j=0;j<order;j++){

@@ -131,6 +131,8 @@ EXTERN  int niter_md[MAX_N_PSEUDO], niter_fa[MAX_N_PSEUDO], niter_gr[MAX_N_PSEUD
 EXTERN  int prec_md[MAX_N_PSEUDO], prec_fa[MAX_N_PSEUDO], prec_gr[MAX_N_PSEUDO];
 EXTERN  int prec_ff;
 EXTERN	Real epsilon;
+EXTERN	int fg_inner_steps;    /* force-gradient integrator parameters */
+EXTERN	Real fg_resid_factor;
 EXTERN	Real rsqmin_md[MAX_N_PSEUDO], rsqmin_fa[MAX_N_PSEUDO], rsqmin_gr[MAX_N_PSEUDO];
 EXTERN  Real rsqprop;
 EXTERN	int startflag;	/* beginning lattice: CONTINUE, RELOAD, RELOAD_BINARY,

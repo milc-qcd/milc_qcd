@@ -291,7 +291,8 @@ initial_set(void)
 
   /* Determine the number of different Naik masses
      and fill in n_orders_naik and n_pseudo_naik        */
-  current_naik_epsilon = rparam[0].naik_term_epsilon;
+  /* (n_pseudo may be 0 for a pure-gauge run) */
+  current_naik_epsilon = (n_pseudo > 0) ? rparam[0].naik_term_epsilon : 0.0;
   tmporder = 0;
   n_naiks = 0;
   n_order_naik_total = 0;
@@ -394,6 +395,23 @@ readin(int prompt)
     
     /*microcanonical steps per trajectory */
     IF_OK status += get_i(stdin, prompt,"steps_per_trajectory", &param.steps );
+
+    /* Force-gradient integrator parameters */
+    param.fg_inner_steps = 0;
+    param.fg_resid_factor = 1.0;
+    if(INT_ALG == INT_FORCE_GRADIENT){
+      /* Number of inner (gauge) FG steps per half outer (fermion) step.
+	 0 = single level */
+      IF_OK status += get_i(stdin, prompt, "fg_inner_steps",
+			    &param.fg_inner_steps );
+      /* CG residual for the auxiliary force = fg_resid_factor * cgresid_md */
+      IF_OK status += get_f(stdin, prompt, "fg_resid_factor",
+			    &param.fg_resid_factor );
+      IF_OK if(param.fg_inner_steps < 0 || param.fg_resid_factor <= 0){
+	printf("Need fg_inner_steps >= 0 and fg_resid_factor > 0\n");
+	status++;
+      }
+    }
     
     /* Data for each pseudofermion */
 
@@ -509,6 +527,8 @@ readin(int prompt)
   prec_ff = param.prec_ff;
   rsqprop = param.rsqprop;
   epsilon = param.epsilon;
+  fg_inner_steps = param.fg_inner_steps;
+  fg_resid_factor = param.fg_resid_factor;
   n_pseudo = param.n_pseudo;
   startflag = param.startflag;
   saveflag = param.saveflag;

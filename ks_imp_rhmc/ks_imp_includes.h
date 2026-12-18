@@ -58,7 +58,7 @@ int readin(int prompt);
 
 enum int_alg_t { INT_LEAPFROG, INT_OMELYAN, INT_2EPS_3TO1, INT_2EPS_2TO1, 
                  INT_2G1F, INT_3G1F, INT_5G1F, INT_6G1F, INT_4MN4FP, INT_4MN5FV, INT_FOURSTEP, 
-		 INT_PLAY };
+		 INT_FORCE_GRADIENT, INT_PLAY };
 
 /* Set default integration algorithm */
 #ifndef INT_ALG
@@ -73,7 +73,11 @@ const char *ks_int_alg_opt_chr( void );
 int update_h_rhmc( Real eps, su3_vector **multi_x );
 void update_h_gauge( Real eps );
 int update_h_fermion( Real eps, su3_vector **multi_x );
+int update_h_fermion_rsq( Real eps, su3_vector **multi_x, Real rsq_scale );
 void update_u( Real eps );
+
+/* update_fg.c */
+int update_fg( int nsteps, Real eps, int n_inner, su3_vector **multi_x );
 
 /* d_action_rhmc.c */
 double d_action_rhmc(su3_vector **multi_x, su3_vector *sumvec );
