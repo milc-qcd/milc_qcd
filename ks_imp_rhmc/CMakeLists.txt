@@ -145,6 +145,32 @@ add_milc_executable(su3_rhmc_hisq control.c
     EXTRA_OBJECTS hisq_objects hisq_force gauge_force
 )
 
+# Force-gradient integrator (see update_fg.c)
+set(hisq_fg_options
+    FN
+    INT_ALG=INT_FORCE_GRADIENT
+    FORCE_GRADIENT
+    HISQ_REUNIT_ALLOW_SVD
+    HISQ_REUNIT_SVD_REL_ERROR=1e-8
+    HISQ_REUNIT_SVD_ABS_ERROR=1e-8
+    HISQ_FF_MULTI_WRAPPER
+    HISQ_FORCE_FILTER=5.0e-5
+)
+
+add_milc_executable(su3_rhmd_hisq_fg control.c
+    GAUGE symanzik_1loop_hisq_action
+    QUARK hisq/hisq_u3_action
+    DEFINES ${hisq_fg_options}
+    EXTRA_OBJECTS hisq_objects hisq_force gauge_force
+)
+
+add_milc_executable(su3_rhmc_hisq_fg control.c
+    GAUGE symanzik_1loop_hisq_action
+    QUARK hisq/hisq_u3_action
+    DEFINES ${hisq_fg_options} HMC
+    EXTRA_OBJECTS hisq_objects hisq_force gauge_force
+)
+
 add_milc_executable(su3_rhmd_hisq_su3 control.c
     GAUGE symanzik_1loop_hisq_action
     QUARK hisq/hisq_su3_action
