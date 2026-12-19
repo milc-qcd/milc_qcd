@@ -190,7 +190,8 @@ int work(int y1,int z1, double m1,
   }
   fclose(error_file);
 
-  delete res;
-  delete pole;
+  delete [] res;
+  delete [] pole;
 
+  return 0;
 }
