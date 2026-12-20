@@ -26,6 +26,7 @@ TEST - generate sqrt of usual functions, use two spinors
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
+#include <string.h>
 
 #include"alg_remez.h"
 int work( int y1,int z1, double m1,  int y2,int z2, double m2,  int y3,int z3, double m3,
@@ -164,7 +165,8 @@ int work( int y1,int z1, double m1,  int y2,int z2, double m2,  int y3,int z3, d
   }
   fclose(error_file);
 
-  delete res;
-  delete pole;
+  delete [] res;
+  delete [] pole;
 
+  return 0;
 }
