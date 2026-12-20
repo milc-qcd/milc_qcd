@@ -34,9 +34,6 @@ HEADERS = ${GLOBAL_HEADERS} ${MY_HEADERS}
 
 DEBUGDEF =  -DDEBUGDEF=\<debug_form.h\>
 
-# Choose one of the lattice layout algorithms:
-LAYOUT = layout_hyper
-
 #Libraries for complex numbers and su3 functions
 QCDLIB = ${LIBDIR}/su3.a ${LIBDIR}/complex.a
 
@@ -96,7 +93,6 @@ MY_OBJECTS_WILSON = \
 	wilson_info.o
 
 G_OBJECTS = \
-	${LAYOUT}.o \
         bsd_sum.o\
 	check_unitarity.o\
 	d_plaq4.o \
@@ -138,9 +134,13 @@ G_WILSON_INVERTERS = mrilu_w_or.o
 OBJECTS_CLOVER = ${MY_OBJECTS_CLOVER} ${G_CLOVER_OBJECTS} ${G_CLOVER_INVERTERS}
 OBJECTS_WILSON = ${MY_OBJECTS_WILSON} ${G_WILSON_INVERTERS}
 
+# Objects depending on architecture and software package
+
+LAYOUT = layout_hyper_prime.o # Choices possible here
+
 OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} \
           ${G_FORM_OBJECTS} ${G_WILSON_OBJECTS} \
-          ${EXTRA_OBJECTS} ${MACHINE_DEP}
+          ${LAYOUT} ${EXTRA_OBJECTS} ${MACHINE_DEP}
 
 # Dependencies involving headers not in HEADERS list
 

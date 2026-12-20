@@ -67,8 +67,6 @@ endif
 
 # Objects depending on architecture and software package 
 
-# Layout
-
 LAYOUT = layout_hyper_prime.o # Choices possible here
 
 ifeq ($(strip ${QCDOC}),true)

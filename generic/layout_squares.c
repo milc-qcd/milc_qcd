@@ -137,7 +137,7 @@ int coords[4];
     return( i );
 }
 
-int node_index(int x,int y,int z,int t) {
+size_t node_index(int x,int y,int z,int t) {
 register int i,xr,yr;
 int coords[4];
     coords[XUP]=x; coords[YUP]=y; coords[ZUP]=z; coords[TUP]=t;

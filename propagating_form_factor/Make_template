@@ -39,7 +39,7 @@ HEADERS = ${GLOBAL_HEADERS} ${MY_HEADERS}
 DEBUGDEF =  -DDEBUGDEF
 
 # Choose one of the lattice layout algorithms:
-LAYOUT = layout_timeslices
+LAYOUT = layout_timeslices.o
 
 #Libraries for complex numbers and su3 functions
 QCDLIB = ${LIBDIR}/su3.a ${LIBDIR}/complex.a
@@ -95,7 +95,6 @@ MY_OBJECTS_WILSON = \
 	wilson_info.o
 
 G_OBJECTS = \
-        ${LAYOUT}.o\
         bsd_sum.o\
         check_unitarity.o\
 	d_plaq4.o \
@@ -142,9 +141,8 @@ OBJECTS_CLOVER = ${MY_OBJECTS_CLOVER} ${G_CLOVER_OBJECTS} ${G_CLOVER_INVERTERS}
 OBJECTS_WILSON = ${MY_OBJECTS_WILSON} ${G_WILSON_INVERTERS}
 
 # G_CLOVER_OBJECTS are in EXTRA_OBJECTS when they are needed
-OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} \
-          ${G_FORM_OBJECTS} ${G_WILSON_OBJECTS} \
-          ${EXTRA_OBJECTS} ${MACHINE_DEP}
+OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} ${G_FORM_OBJECTS} ${G_WILSON_OBJECTS} \
+          ${LAYOUT} ${EXTRA_OBJECTS} ${MACHINE_DEP}
 
 # Dependencies involving headers not in HEADERS list
 CORRLIST_H = contract_two_pt_prop.o corr_prop_routines.o \

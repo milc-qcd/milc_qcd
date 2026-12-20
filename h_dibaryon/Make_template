@@ -24,9 +24,6 @@ MY_HEADERS = \
 
 HEADERS = ${GLOBAL_HEADERS} ${MY_HEADERS}
 
-# Choose one of the lattice layout algorithms:
-LAYOUT = layout_hyper
-
 # All required object files
 # Basic set from current directory
 MY_OBJECTS =         \
@@ -39,9 +36,9 @@ MY_OBJECTS =         \
   setup_H_cl.o       \
   w_hdibaryon.o      \
   w_nrbaryon.o
+
 # Basic set from generic directory
 G_OBJECTS =          \
-  ${LAYOUT}.o        \
   check_unitarity.o  \
   d_plaq4.o          \
   gaugefix2.o        \
@@ -53,6 +50,7 @@ G_OBJECTS =          \
   make_lattice.o     \
   restrict_fourier.o \
   reunitarize2.o
+
 # Basic set from generic_wilson directory
 G_WILSON_OBJECTS =   \
   dslash_lean.o      \
@@ -60,13 +58,18 @@ G_WILSON_OBJECTS =   \
   wilson_invert_lean.o \
   w_meson.o          \
   w_source.o
+
 # Basic set from generic_clover directory
 G_CLOVER_OBJECTS =   \
   f_mu_nu.o          \
   make_clov.o
 
+# Objects depending on architecture and software package
+
+LAYOUT = layout_hyper_prime.o # Choices possible here
+
 OBJECTS = ${MY_OBJECTS} ${G_OBJECTS} ${G_WILSON_OBJECTS} \
-  ${G_CLOVER_OBJECTS} ${EXTRA_OBJECTS} ${MACHINE_DEP}
+  ${G_CLOVER_OBJECTS} ${LAYOUT} ${EXTRA_OBJECTS} ${MACHINE_DEP}
 
 #Libraries for complex numbers and su3 functions
 QCDLIB = ${LIBDIR}/su3.a ${LIBDIR}/complex.a 

@@ -52,15 +52,12 @@ void setup_layout(){
  }
 #endif
 
-    if(mynode()==0){
-	printf("LAYOUT = Timeslices, options = ");
-	printf("\n");
-    }
+    node0_printf("LAYOUT = Timeslices_2, options = \n");
 
     if( nt%numnodes() !=0 ){ /* then maybe numnodes is a multiple of nt */
       if (numnodes()%nt == 0 && nz%(numnodes()/nt) == 0 ) ;/* we can 
 							      do the layout */
-		elseif(mynode()==0)printf(
+		else if(mynode()==0)printf(
 	    "LAYOUT: Can't lay out this lattice: nt not multiple of nummodes\n");
 	    		terminate(1);
 	}
@@ -96,7 +93,7 @@ if( mynode()==0 && sites_on_node%2 != 0)
 
     machine_coordinates[XUP] = 0;
     machine_coordinates[YUP] = 0;
-    machine_coordinates[ZUP] = mynode() % nzcuts;
+    machine_coordinates[ZUP] = mynode() % zcuts;
     machine_coordinates[TUP] = mynode()/zcuts;
 }
 
@@ -106,7 +103,7 @@ int node_number(int x, int y, int z, int t) {
     return( t*zcuts + z );
 }
 
-int node_index(int x, int y, int z, int t) {
+size_t node_index(int x, int y, int z, int t) {
 register int i, tr, zr;
     tr = t % ntslices;
     zr = z % nzslices;

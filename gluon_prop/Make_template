@@ -66,7 +66,6 @@ QUARK_OBJECTS = \
 
 # Objects depending on architecture and software package
 
-# Selection of layout
 LAYOUT = layout_hyper_prime.o # Choices possible here
 
 ADD_OBJECTS = ${MACHINE_DEP_IO} ${COMMPKG}

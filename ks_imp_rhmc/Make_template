@@ -55,6 +55,8 @@ MY_OBJECTS = \
   update_rhmc.o \
   update_u.o \
 
+# Objects depending on architecture and software package
+
 LAYOUT = layout_hyper_prime.o
 
 ADD_OBJECTS = ${MACHINE_DEP_IO} ${COMMPKG} ploop3.o show_generic_ks_md_opts.o
@@ -63,8 +65,8 @@ ADD_OBJECTS = ${MACHINE_DEP_IO} ${COMMPKG} ploop3.o show_generic_ks_md_opts.o
 OBJECTS = \
   ${MY_OBJECTS} \
   ${GAUGE_OBJECTS} \
-  ${LAYOUT} \
   ${STANDARD_OBJECTS} \
+  ${LAYOUT} \
   ${ADD_OBJECTS} \
   ${EXTRA_OBJECTS}
 
