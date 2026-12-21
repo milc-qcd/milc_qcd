@@ -1,11 +1,11 @@
 SU3 with improved KS action
 Microcanonical simulation with refreshing
 Rational function hybrid Monte Carlo algorithm
-MIMD version 155b-dirty
+MIMD version cda7
 Machine = Scalar processor, with 1 nodes
 Host(0) = localhost
 Username = milc
-start: Thu Dec 17 13:16:05 2026
+start: Sun Dec 20 21:21:24 2026
 
 Options selected...
 Generic double precision
@@ -43,7 +43,6 @@ n_order_naik_total 0
 LAYOUT = Hypercubes, options = with fixed input-parameter node_geometry
 ON EACH NODE (RANK) 6 x 6 x 6 x 6
 Mallocing 2.8 MBytes per node for lattice
-Aggregate time to setup 3.294945e-03
 
 
 warms 0
@@ -61,11 +60,11 @@ r_serial_i: Open for sniffing succeeded
 Restored binary gauge configuration serially from file ../../binary_samples/lat.sample.l6666.hisq
 Time stamp Mon Nov 19 18:42:42 2007
 Checksums c9687fe2 b52bd146 OK
-Time to reload gauge configuration = 7.340908e-04
-CHECK PLAQ: 1.8403954419120236e+00 1.8597505785271902e+00
+Time to reload gauge configuration = 8.008480e-04
+CHECK PLAQ: 1.8403954419120214e+00 1.8597505785271828e+00
 CHECK NERSC LINKTR: 1.6866463634818848e-01 CKSUM: 8e705331
 Reunitarized for double precision. Max deviation 1.95e-07 changed to 4.44e-16
-Time to check unitarity = 7.679462e-04
+Time to check unitarity = 8.399487e-04
 "Fat 7 (level 1)"
 path coefficients: npath  path_coeff
                     0      1.250000e-01
@@ -87,8 +86,7 @@ path coefficients: npath  path_coeff
                     0      1.250000e-01
                     1      -4.166667e-02
 MAKING PATH TABLES
-Combined fattening and long-link calculation time: 0.003944
-FLTIME: time = 1.003790e-02 (HISQ MILC D) mflops = 1.632827e+04
+Combined fattening and long-link calculation time: 0.020792
 Symanzik 1x1 + 1x2 + 1x1x1 action with HISQ quark loops
 gauge_action: total_dyn_flavors = 0
 loop coefficients: nloop rep loop_coeff  multiplicity
@@ -99,47 +97,13 @@ WARMUPS COMPLETED
 Force-gradient integration, steps= 5 eps= 1.000000e-01 fg_inner_steps= 0 fg_resid_factor= 1.000000e+00
   single level: gauge and fermion forces together
 PLAQUETTE ACTION: -3.548588e+04
-ACTION: g,h,f = 1.67135690655311e+04  -8.03775303465063e+01  0.00000000000000e+00  1.66331915351845e+04
+ACTION: g,h,f = 1.67135690655311e+04  -8.03775303465063e+01  0.00000000000000e+00  1.66331915351846e+04
 DG = 1.671357e+04, DH = -8.037753e+01, DF = 0.000000e+00, D = 1.663319e+04
-ACTIONTIME: time = 3.211021e-03
-GFTIME:   time = 1.330209e-02 (Symanzik1) mflops = 1.490692e+04
-LINK_UPDATE: time = 3.559589e-04  mflops = 2.044712e+04
-GFTIME:   time = 1.286101e-02 (Symanzik1) mflops = 1.541816e+04
-LINK_UPDATE: time = 3.669262e-04  mflops = 1.983597e+04
-GFTIME:   time = 1.306581e-02 (Symanzik1) mflops = 1.517649e+04
-LINK_UPDATE: time = 3.528595e-04  mflops = 2.062673e+04
-GFTIME:   time = 1.291394e-02 (Symanzik1) mflops = 1.535497e+04
-LINK_UPDATE: time = 3.621578e-04  mflops = 2.009714e+04
-GFTIME:   time = 1.271105e-02 (Symanzik1) mflops = 1.560007e+04
-LINK_UPDATE: time = 3.581047e-04  mflops = 2.032460e+04
-GFTIME:   time = 1.277614e-02 (Symanzik1) mflops = 1.552059e+04
-LINK_UPDATE: time = 3.519058e-04  mflops = 2.068262e+04
-GFTIME:   time = 1.275992e-02 (Symanzik1) mflops = 1.554031e+04
-LINK_UPDATE: time = 3.519058e-04  mflops = 2.068262e+04
-GFTIME:   time = 1.265383e-02 (Symanzik1) mflops = 1.567061e+04
-LINK_UPDATE: time = 3.530979e-04  mflops = 2.061280e+04
-GFTIME:   time = 1.260209e-02 (Symanzik1) mflops = 1.573494e+04
-LINK_UPDATE: time = 3.519058e-04  mflops = 2.068262e+04
-GFTIME:   time = 1.269412e-02 (Symanzik1) mflops = 1.562087e+04
-LINK_UPDATE: time = 3.571510e-04  mflops = 2.037887e+04
-GFTIME:   time = 1.260805e-02 (Symanzik1) mflops = 1.572750e+04
-LINK_UPDATE: time = 3.631115e-04  mflops = 2.004436e+04
-GFTIME:   time = 1.243210e-02 (Symanzik1) mflops = 1.595010e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.229596e-02 (Symanzik1) mflops = 1.612669e+04
-LINK_UPDATE: time = 2.880096e-04  mflops = 2.527115e+04
-GFTIME:   time = 1.219010e-02 (Symanzik1) mflops = 1.626674e+04
-LINK_UPDATE: time = 2.980232e-04  mflops = 2.442204e+04
-GFTIME:   time = 1.224017e-02 (Symanzik1) mflops = 1.620020e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.229000e-02 (Symanzik1) mflops = 1.613451e+04
 PLAQUETTE ACTION: -3.457613e+04
-ACTION: g,h,f = 1.74476727896273e+04  -8.14501982594364e+02  0.00000000000000e+00  1.66331708070329e+04
+ACTION: g,h,f = 1.74476727896272e+04  -8.14501982594364e+02  0.00000000000000e+00  1.66331708070328e+04
 DG = 7.341037e+02, DH = -7.341245e+02, DF = 0.000000e+00, D = -2.072815e-02
-ACTIONTIME: time = 2.758980e-03
 ACCEPT: delta S = -2.072815e-02
-Aggregate time to do one trajectory 2.156749e-01
-PLAQ:	1.8027896602513793	1.8024957112921927
+PLAQ:	1.8027896602513798	1.8024957112921935
 P_LOOP:	2.478460e-01	1.768550e-02
 G_LOOP:  0  0  4   	1.8046516787614861e+00	( 0 1 7 6  )
 G_LOOP:  0  1  4   	1.7971910547741550e+00	( 0 2 7 5  )
@@ -176,55 +140,18 @@ G_LOOP:  2  13  6   	1.1300670477629808e+00	( 1 2 4 6 5 3  )
 G_LOOP:  2  14  6   	1.1240208697869292e+00	( 1 5 3 6 2 4  )
 G_LOOP:  2  15  6   	1.1310389606506790e+00	( 1 5 4 6 2 3  )
 GACTION: 5.457856e+00
-Aggregate time to do gauge measurement 3.479004e-03
 restore_fermion_links: Warning. Precision request replaced by 2
-Combined fattening and long-link calculation time: 0.003502
-FLTIME: time = 7.381916e-03 (HISQ MILC D) mflops = 2.211053e+04
-Aggregate time to do pbp measurements 7.459164e-03
+Combined fattening and long-link calculation time: 0.015717
 Force-gradient integration, steps= 5 eps= 1.000000e-01 fg_inner_steps= 0 fg_resid_factor= 1.000000e+00
   single level: gauge and fermion forces together
 PLAQUETTE ACTION: -3.457613e+04
-ACTION: g,h,f = 1.74476727896273e+04  -5.01168989408892e+01  0.00000000000000e+00  1.73975558906864e+04
-DG = -7.275958e-12, DH = 7.643851e+02, DF = 0.000000e+00, D = 7.643851e+02
-ACTIONTIME: time = 2.768993e-03
-GFTIME:   time = 1.223612e-02 (Symanzik1) mflops = 1.620556e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.229119e-02 (Symanzik1) mflops = 1.613295e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.215410e-02 (Symanzik1) mflops = 1.631492e+04
-LINK_UPDATE: time = 2.980232e-04  mflops = 2.442204e+04
-GFTIME:   time = 1.218390e-02 (Symanzik1) mflops = 1.627501e+04
-LINK_UPDATE: time = 2.880096e-04  mflops = 2.527115e+04
-GFTIME:   time = 1.226211e-02 (Symanzik1) mflops = 1.617122e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.222110e-02 (Symanzik1) mflops = 1.622548e+04
-LINK_UPDATE: time = 2.880096e-04  mflops = 2.527115e+04
-GFTIME:   time = 1.220703e-02 (Symanzik1) mflops = 1.624418e+04
-LINK_UPDATE: time = 2.989769e-04  mflops = 2.434414e+04
-GFTIME:   time = 1.219988e-02 (Symanzik1) mflops = 1.625370e+04
-LINK_UPDATE: time = 3.089905e-04  mflops = 2.355521e+04
-GFTIME:   time = 1.221704e-02 (Symanzik1) mflops = 1.623086e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.218820e-02 (Symanzik1) mflops = 1.626928e+04
-LINK_UPDATE: time = 2.880096e-04  mflops = 2.527115e+04
-GFTIME:   time = 1.219010e-02 (Symanzik1) mflops = 1.626674e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.226497e-02 (Symanzik1) mflops = 1.616745e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.217103e-02 (Symanzik1) mflops = 1.629223e+04
-LINK_UPDATE: time = 2.989769e-04  mflops = 2.434414e+04
-GFTIME:   time = 1.219201e-02 (Symanzik1) mflops = 1.626419e+04
-LINK_UPDATE: time = 2.889633e-04  mflops = 2.518775e+04
-GFTIME:   time = 1.224685e-02 (Symanzik1) mflops = 1.619137e+04
-LINK_UPDATE: time = 2.961159e-04  mflops = 2.457935e+04
-GFTIME:   time = 1.218081e-02 (Symanzik1) mflops = 1.627915e+04
+ACTION: g,h,f = 1.74476727896272e+04  -5.01168989408892e+01  0.00000000000000e+00  1.73975558906863e+04
+DG = 0.000000e+00, DH = 7.643851e+02, DF = 0.000000e+00, D = 7.643851e+02
 PLAQUETTE ACTION: -3.423917e+04
-ACTION: g,h,f = 1.76940172219371e+04  -2.96465872819962e+02  0.00000000000000e+00  1.73975513491172e+04
+ACTION: g,h,f = 1.76940172219372e+04  -2.96465872819962e+02  0.00000000000000e+00  1.73975513491173e+04
 DG = 2.463444e+02, DH = -2.463490e+02, DF = 0.000000e+00, D = -4.541569e-03
-ACTIONTIME: time = 2.770901e-03
 ACCEPT: delta S = -4.541569e-03
-Aggregate time to do one trajectory 2.075379e-01
-PLAQ:	1.7915268101892801	1.7786237826441609
+PLAQ:	1.7915268101892832	1.7786237826441611
 P_LOOP:	2.668454e-01	-9.831076e-02
 G_LOOP:  0  0  4   	1.8115462747944884e+00	( 0 1 7 6  )
 G_LOOP:  0  1  4   	1.7697454566581525e+00	( 0 2 7 5  )
@@ -261,17 +188,14 @@ G_LOOP:  2  13  6   	1.1132559229497427e+00	( 1 2 4 6 5 3  )
 G_LOOP:  2  14  6   	1.0969305737261483e+00	( 1 5 3 6 2 4  )
 G_LOOP:  2  15  6   	1.0834534958142010e+00	( 1 5 4 6 2 3  )
 GACTION: 5.534915e+00
-Aggregate time to do gauge measurement 3.463030e-03
 restore_fermion_links: Warning. Precision request replaced by 2
-Combined fattening and long-link calculation time: 0.003509
-FLTIME: time = 7.359982e-03 (HISQ MILC D) mflops = 2.216922e+04
-Aggregate time to do pbp measurements 7.436991e-03
+Combined fattening and long-link calculation time: 0.015847
 RUNNING COMPLETED
 average cg iters for step= 0.000000e+00
-Time = 4.619350e-01 seconds
+Time = 1.582906e+00 seconds
 total_iters = 0
 
 
 get_i(0): EOF on input.
-exit: Thu Dec 17 13:16:05 2026
+exit: Sun Dec 20 21:21:25 2026
 
